@@ -1,59 +1,64 @@
 # Northstar Engineering & Industrial Solutions
+
 ## Server Infrastructure
 
-**Project:** Enterprise Network Design and Implementation  
-**Status:** Proposed Design  
-**Version:** 1.1  
-**Last Updated:** December 2026
+**Document Version:** 1.2
+**Project Status:** Design Complete; Implementation Pending
 
-## 1. Server Platform
+## 1. Overview
 
-Northstar will use one Ubuntu Server node in the Cisco Modeling Labs (CML) environment to represent centralized enterprise services.
+The network uses one Ubuntu Server node in CML to represent centralized enterprise services.
 
-| Property | Selection |
+This consolidated lab server provides a practical environment for implementing and testing the planned services without requiring multiple server nodes.
+
+## 2. Server Configuration
+
+| Setting | Assignment |
 |---|---|
+| Hostname | NORTHSTAR-SRV01 |
 | Operating System | Ubuntu Server 24.04.5 LTS |
-| Proposed Hostname | NORTHSTAR-SRV01 |
-| Proposed VLAN | 50 - SERVERS |
-| Server Count in CML | 1 |
+| CML Nodes | 1 |
+| VLAN | 50 — SERVERS |
+| IP Address | 172.16.1.153/30 |
+| Default Gateway | 172.16.1.154 |
+| Connected Device | DSW1 |
+| Switch Interface | G0/3 |
+| Network Interfaces | 1 |
 
-The single CML node represents consolidated services for the lab. It does not imply that a production company would necessarily operate all services on one physical server.
+The server uses a static IP address within the VLAN 50 subnet.
 
-## 2. Planned Network Services
+## 3. Planned Services
 
 | Service | Purpose |
 |---|---|
-| DHCP | Automatically assigns IP addresses to client devices |
-| DNS | Resolves internal hostnames and domain names |
-| Samba (SMB) | Provides shared folders and file access |
-| TACACS+ | Centralizes authentication and authorization for network device administration |
+| DHCP | Automatic IP address assignment |
+| DNS | Internal hostname and domain resolution |
+| Samba (SMB) | Departmental and shared file storage |
+| TACACS+ | Centralized network device authentication and authorization |
 
-DHCP will provide address scopes for the client VLANs. Layer 3 interfaces will relay DHCP requests to the server where required.
+These services will be configured and tested during implementation.
 
-Samba will provide department-specific and shared file storage with appropriate access permissions.
+## 4. Network Integration
 
-TACACS+ will provide centralized administrative authentication for supported network devices. Local emergency administrator accounts will remain available.
+The server connects directly to DSW1 through interface G0/3.
 
-## 3. Server Network and Security
+DHCP relay will be configured on the appropriate Layer 3 VLAN interfaces to forward client requests to the server.
 
-The server will reside in VLAN 50.
+Access to server services will be limited according to the network's segmentation and access requirements.
 
-The final IP addressing plan will define its static IP address, default gateway, and DNS configuration.
+## 5. Implementation Status
 
-Access to server services will be restricted through ACLs or firewall policies. Only required devices and networks will be permitted to communicate with each service.
+- [x] Ubuntu Server platform selected.
+- [x] Server hostname established.
+- [x] VLAN and IP addressing assigned.
+- [x] CML connection identified.
+- [ ] Install and configure Ubuntu Server.
+- [ ] Configure static network addressing.
+- [ ] Configure DHCP and DNS.
+- [ ] Configure Samba file sharing.
+- [ ] Configure TACACS+.
+- [ ] Test service availability and network access.
 
-Administrative access will be restricted to authorized IT personnel.
+**Current Status:** Server design complete. Installation, configuration, and testing remain pending.
 
-## 4. Implementation Plan
-
-- [x] Select Ubuntu Server 24.04.5 LTS.
-- [x] Establish one centralized CML server node.
-- [ ] Configure hostname and static IP address.
-- [ ] Configure VLAN 50 connectivity.
-- [ ] Install and configure DHCP.
-- [ ] Install and configure DNS.
-- [ ] Configure Samba file sharing and permissions.
-- [ ] Evaluate and configure TACACS+.
-- [ ] Test services and access restrictions.
-
-**Current Status:** Server platform selected. Enterprise services have not yet been installed or configured.
+The consolidated CML server represents lab services and does not imply that a production enterprise would necessarily host all services on one physical server.

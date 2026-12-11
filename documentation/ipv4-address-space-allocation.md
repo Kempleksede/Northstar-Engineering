@@ -1,78 +1,110 @@
 # Northstar Engineering & Industrial Solutions
+
 ## IPv4 Address Space Allocation
 
-**Project:** Enterprise Network Design and Implementation  
-**Status:** Proposed Design  
-**Version:** 1.2  
-**Last Updated:** December 2026
+**Document Version:** 1.3
+**Project Status:** Address Planning Complete; Implementation Pending
 
-## 1. Address Allocation
+## 1. Parent Address Allocation
 
-The selected private IPv4 address block for the Northstar network is:
+The network uses the private IPv4 address block `172.16.0.0/23`.
 
-| Property | Allocation |
+| Property | Value |
 |---|---|
-| Network | `172.16.0.0/23` |
-| Subnet Mask | `255.255.254.0` |
+| Network | 172.16.0.0 |
+| Prefix | /23 |
+| Subnet Mask | 255.255.254.0 |
 | Total Addresses | 512 |
-| Usable Addresses (single subnet) | 510 |
-| Address Range | `172.16.0.0 – 172.16.1.255` |
-| Broadcast Address (single subnet) | `172.16.1.255` |
+| Usable Addresses in Parent Block | 510 |
+| First Address | 172.16.0.0 |
+| Last Address | 172.16.1.255 |
+| Broadcast Address | 172.16.1.255 |
 
-The `/23` allocation provides sufficient address space for the current estimated network and reasonable future growth.
+Variable Length Subnet Masking (VLSM) is used to allocate appropriately sized subnets to each VLAN and routed connection.
 
-The block will be divided into smaller subnets using VLSM to support the proposed VLAN structure.
+## 2. VLAN Subnet Allocations
 
-## 2. Company and Device Estimates
+| VLAN | Name | Planned Devices | Prefix | Network | Usable Host Range | Broadcast |
+|---:|---|---:|---:|---|---|---|
+| 100 | BYOD | 50 | /26 | 172.16.0.0 | .1–.62 | .63 |
+| 110 | GUEST | 50 | /26 | 172.16.0.64 | .65–.126 | .127 |
+| 120 | CONTRACTORS | 50 | /26 | 172.16.0.128 | .129–.190 | .191 |
+| 80 | SECURITY-IOT | 30 | /26 | 172.16.0.192 | .193–.254 | .255 |
+| 10 | ENGINEERING | 20 | /27 | 172.16.1.0 | .1–.30 | .31 |
+| 30 | OPERATIONS | 15 | /27 | 172.16.1.32 | .33–.62 | .63 |
+| 20 | IT | 16 | /27 | 172.16.1.64 | .65–.94 | .95 |
+| 60 | MANAGEMENT | 12 | /27 | 172.16.1.96 | .97–.126 | .127 |
+| 40 | HR | 7 | /28 | 172.16.1.128 | .129–.142 | .143 |
+| 90 | PRINTERS | 4 | /29 | 172.16.1.144 | .145–.150 | .151 |
+| 50 | SERVERS | 1 | /30 | 172.16.1.152 | .153–.154 | .155 |
+| 70 | VOICE | 0 | Unassigned | — | — | — |
 
-Northstar currently has an estimated workforce of 50 employees.
+All abbreviated host ranges in the table refer to the third octet and `172.16.1.x` or `172.16.0.x`, as indicated by the network column.
 
-| Department | Employees |
+The management subnet has 12 physical device management addresses: two distribution switches, two access switches, and eight wireless access points. One additional address is reserved for the HSRP virtual IP, bringing the total assigned addresses to 13. R1 is managed through its routed interfaces and does not use VLAN 60.
+
+## 3. Routed Point-to-Point Links
+
+Two `/30` networks connect R1 to the distribution switches.
+
+| Connection | Network | Device Interface | IP Address |
+|---|---|---|---|
+| R1–DSW1 | 172.16.1.156/30 | R1 G0/0 | 172.16.1.157 |
+| R1–DSW1 | 172.16.1.156/30 | DSW1 G0/0 | 172.16.1.158 |
+| R1–DSW2 | 172.16.1.160/30 | R1 G0/1 | 172.16.1.161 |
+| R1–DSW2 | 172.16.1.160/30 | DSW2 G0/0 | 172.16.1.162 |
+
+The DSW1–DSW2 EtherChannel uses Layer 2 links and does not require a separate routed subnet.
+
+## 4. Gateway Assignments
+
+The last usable address in each HSRP-enabled subnet is reserved for its virtual default gateway.
+
+| VLAN | Name | Default Gateway / HSRP VIP |
+|---:|---|---|
+| 10 | ENGINEERING | 172.16.1.30 |
+| 20 | IT | 172.16.1.94 |
+| 30 | OPERATIONS | 172.16.1.62 |
+| 40 | HR | 172.16.1.142 |
+| 60 | MANAGEMENT | 172.16.1.126 |
+| 80 | SECURITY-IOT | 172.16.0.254 |
+| 100 | BYOD | 172.16.0.62 |
+| 110 | GUEST | 172.16.0.126 |
+| 120 | CONTRACTORS | 172.16.0.190 |
+
+VLANs 50 and 90 use single gateways on DSW1:
+
+| VLAN | Name | Default Gateway |
+|---:|---|---|
+| 50 | SERVERS | 172.16.1.154 |
+| 90 | PRINTERS | 172.16.1.150 |
+
+The detailed physical SVI assignments and device interface addresses are maintained in the IP addressing workbook.
+
+HSRP is planned and will be verified against the selected CML images before implementation.
+
+## 5. Address Space Summary
+
+| Allocation | Addresses |
 |---|---:|
-| Engineering | 20 |
-| IT | 8 |
-| Operations | 15 |
-| Human Resources | 7 |
-| **Total** | **50** |
+| VLAN subnets | 412 |
+| Routed point-to-point links | 8 |
+| **Total Allocated** | **420** |
+| **Remaining** | **92** |
 
-Preliminary network-connected device estimate:
+The remaining contiguous address range is:
 
-| Device Category | Estimated Quantity |
-|---|---:|
-| Computers and laptops | 50 |
-| Mobile devices | 50 |
-| IP phones | 50 |
-| Printers | 4 |
-| IP cameras | 20 |
-| Badge readers/access controllers | 10 |
-| Wireless access points | 8 |
-| Network infrastructure devices | 15 |
-| Centralized CML server node | 1 |
-| Engineering equipment | 30 |
-| Other IoT devices | 30 |
-| **Estimated Total** | **268** |
+`172.16.1.164–172.16.1.255`
 
-These figures are planning estimates, not finalized simultaneous IP address requirements. Actual subnet sizes will be determined after device counts and VLAN assignments are reviewed.
+## 6. Implementation Status
 
-## 3. Subnetting Strategy
+- [x] Parent address block selected.
+- [x] VLSM subnet allocations completed.
+- [x] Gateway assignments established.
+- [x] Routed point-to-point links allocated.
+- [x] Remaining address space identified.
+- [ ] Configure device interfaces and VLAN gateways.
+- [ ] Configure DHCP scopes and relay.
+- [ ] Verify connectivity and routing.
 
-The `/23` block will be divided among the proposed 12 VLANs using Variable Length Subnet Masking (VLSM).
-
-Subnet sizes will be based on:
-- Expected devices in each VLAN.
-- Required network and broadcast addresses.
-- Gateway and infrastructure address reservations.
-- Allowance for future growth.
-
-The detailed subnet assignments, gateway addresses, DHCP ranges, and reserved addresses will be documented in the final IP addressing plan.
-
-## 4. Implementation Status
-
-- [x] Select private IPv4 address allocation.
-- [x] Establish preliminary device inventory.
-- [ ] Calculate VLSM subnet assignments.
-- [ ] Assign VLAN gateway addresses.
-- [ ] Define DHCP scopes and reserved addresses.
-- [ ] Configure and test addressing in CML.
-
-**Current Status:** The overall address block is selected. Individual VLAN subnets have not yet been finalized or configured.
+**Current Status:** Address planning complete. Device configuration and testing remain pending.

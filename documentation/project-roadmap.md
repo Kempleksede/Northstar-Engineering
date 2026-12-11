@@ -1,70 +1,70 @@
 # Northstar Engineering & Industrial Solutions
+
 ## Project Roadmap
 
-**Project:** Enterprise Network Design and Implementation  
-**Status:** In Progress  
-**Last Updated:** December 2026
+**Project Status:** In Progress
+**Lab Environment:** Cisco Modeling Labs (CML) 2.11
 
-This roadmap tracks the major design, implementation, testing, and documentation milestones for the Northstar enterprise network project.
+## Phase 1 — Planning and Requirements
 
-## Phase 1 – Planning and Requirements
+- [x] Establish company overview and departmental requirements.
+- [x] Define endpoint and infrastructure requirements.
+- [x] Select the CML lab environment.
+- [x] Create the GitHub repository and project structure.
+- [x] Select the Ubuntu Server platform.
 
-- [x] Establish company requirements and business environment.
-- [x] Define company size and departments.
-- [x] Establish project folder structure.
-- [x] Create GitHub repository.
-- [x] Create README and `.gitignore`.
-- [x] Select private IPv4 address allocation (`172.16.0.0/23`).
-- [x] Establish preliminary device inventory.
-- [x] Select Ubuntu Server platform.
+## Phase 2 — Network Design
 
-## Phase 2 – Network Design
+- [x] Establish VLAN assignments and wireless networks.
+- [x] Define network segmentation objectives.
+- [x] Complete VLSM subnet allocations.
+- [x] Establish default gateway assignments.
+- [x] Design the network topology and device connections.
+- [x] Plan inter-VLAN routing and HSRP.
+- [x] Plan the distribution switch LACP EtherChannel.
+- [x] Document server addressing and planned services.
+- [x] Complete the initial network design documentation.
 
-- [x] Develop proposed VLAN structure.
-- [x] Define wireless SSIDs.
-- [x] Establish preliminary segmentation policies.
-- [x] Document IPv4 address allocation.
-- [x] Document VLAN design.
-- [x] Document server infrastructure.
-- [ ] Finalize device and endpoint requirements.
-- [ ] Calculate VLSM subnet assignments.
-- [ ] Complete IP addressing and gateway plan.
-- [ ] Finalize network topology and routing design.
+## Phase 3 — Network Implementation
 
-## Phase 3 – Network Implementation
+- [x] Establish the initial CML topology.
+- [ ] Verify HSRP and LACP support on selected CML images.
+- [ ] Configure device hostnames and management settings.
+- [ ] Configure VLANs and Layer 2 connections.
+- [ ] Configure trunks, EtherChannel, and spanning tree.
+- [ ] Configure Layer 3 interfaces and inter-VLAN routing.
+- [ ] Configure HSRP gateway redundancy.
+- [ ] Configure R1 and external connectivity.
+- [ ] Install and configure Ubuntu Server.
+- [ ] Configure DHCP, DNS, Samba, and TACACS+.
+- [ ] Configure DHCP relay and network access controls.
 
-- [x] Establish initial CML topology.
-- [ ] Finalize device roles and topology.
-- [ ] Configure device hostnames and management access.
-- [ ] Configure VLANs and switch ports.
-- [ ] Configure trunk links.
-- [ ] Implement inter-VLAN routing.
-- [ ] Configure routing protocols where appropriate.
-- [ ] Configure network redundancy where appropriate.
-- [ ] Configure Ubuntu server services.
-- [ ] Implement network access controls.
+## Phase 4 — Testing and Verification
 
-## Phase 4 – Testing and Verification
-
-- [ ] Verify VLAN and trunk operation.
-- [ ] Verify inter-VLAN connectivity.
-- [ ] Test routing and redundancy.
-- [ ] Verify DHCP and DNS.
-- [ ] Test file sharing and permissions.
-- [ ] Test TACACS+ authentication.
-- [ ] Verify access control policies.
+- [ ] Verify VLAN assignments and trunk operation.
+- [ ] Verify EtherChannel operation.
+- [ ] Verify spanning tree behavior.
+- [ ] Test inter-VLAN connectivity.
+- [ ] Test HSRP operation and gateway failover.
+- [ ] Verify routing and external connectivity.
+- [ ] Test DHCP and DNS.
+- [ ] Test file sharing and centralized authentication.
+- [ ] Verify network segmentation and access controls.
 - [ ] Document troubleshooting and test results.
 
-## Phase 5 – Final Documentation and Portfolio
+## Phase 5 — Final Documentation and Portfolio
 
-- [ ] Complete network topology diagrams.
-- [ ] Publish final IP addressing plan.
+- [ ] Finalize network topology diagrams.
 - [ ] Document device configurations.
-- [ ] Document server configuration.
-- [ ] Add testing results and screenshots.
-- [ ] Review project documentation.
-- [ ] Finalize GitHub portfolio.
+- [ ] Record testing results and screenshots.
+- [ ] Review all project documentation for consistency.
+- [ ] Perform a security review of repository contents.
+- [ ] Prepare the GitHub repository for public release.
 
----
+## Current Project Focus
 
-**Current Focus:** Complete network design and addressing before beginning device configuration in CML.
+The network design and addressing plan are established, and the initial CML topology has been created.
+
+The next priority is verifying device image capabilities and beginning network implementation.
+
+**Project Completion:** Configuration, testing, and final documentation remain outstanding.
