@@ -2,7 +2,7 @@
 
 ## Enterprise Network Design and Implementation Plan
 
-**Project Status:** Design Planning  
+**Project Status:** Layer 2 Implementation In Progress
 **Lab Environment:** Cisco Modeling Labs (CML) 2.11
 
 ## 1. Project Overview
@@ -22,11 +22,13 @@ The CML topology consists of:
 | ASW1 / ASW2 | 2 | Layer 2 access switching |
 | Ubuntu Server | 1 | Centralized enterprise services |
 
-R1 connects to both distribution switches using separate routed links. The distribution switches connect to each other through two physical Layer 2 links planned as an LACP EtherChannel.
+R1 connects to both distribution switches using separate routed links. The distribution switches are interconnected through a two-link Layer 2 LACP EtherChannel.
 
-Each access switch has redundant uplinks to both distribution switches. Spanning Tree Protocol manages redundant Layer 2 paths.
+Each access switch has redundant trunk uplinks to both distribution switches. Spanning Tree Protocol manages redundant Layer 2 paths; root bridge configuration and optimization remain pending.
 
 The Ubuntu server connects directly to DSW1.
+
+A single CML AP node serves as a logical placeholder for the eight planned physical wireless access points (APs 1–8). The eight physical APs are not individually emulated due to CML node limitations.
 
 ## 3. Routing and Gateway Redundancy
 
@@ -38,11 +40,13 @@ VLANs 50 (SERVERS) and 90 (PRINTERS) will use single gateways hosted on DSW1.
 
 R1 provides the connection toward the external network.
 
-HSRP and LACP support must be verified against the selected CML images before configuration.
+LACP has been configured and verified between DSW1 and DSW2.
+
+HSRP compatibility and operation remain to be validated before implementation.
 
 ## 4. VLAN and Wireless Design
 
-The network uses 12 VLAN assignments:
+The network uses 12 primary VLAN assignments and one dedicated native VLAN:
 
 | VLAN | Name | Purpose |
 |---:|---|---|
@@ -58,6 +62,7 @@ The network uses 12 VLAN assignments:
 | 100 | BYOD | Personal employee devices |
 | 110 | GUEST | Visitor access |
 | 120 | CONTRACTORS | Authorized contractor access |
+| 999 | NATIVE | Dedicated native VLAN for switch trunk links |
 
 Wireless SSIDs:
 
@@ -137,23 +142,28 @@ The specific access-control implementation will be determined during configurati
 
 ## 9. Implementation Plan
 
-Implementation will follow this sequence:
+Implementation follows this sequence:
 
-1. Build and verify the CML topology.
-2. Configure device hostnames and basic management settings.
-3. Create VLANs and configure Layer 2 connections.
-4. Configure the distribution switch EtherChannel and spanning tree.
-5. Configure Layer 3 interfaces, inter-VLAN routing, and HSRP.
-6. Configure R1 and external connectivity.
-7. Configure Ubuntu server networking and planned services.
-8. Configure DHCP relay and network access controls.
-9. Test connectivity, redundancy, routing, and services.
-10. Document configurations and verification results.
+- [x] Build and verify the CML topology.
+- [x] Configure device hostnames.
+- [x] Create VLANs on all four switches.
+- [x] Configure department access ports.
+- [x] Configure and verify access-to-distribution trunk links.
+- [x] Configure and verify the AP uplink trunk.
+- [x] Establish and verify the distribution switch LACP EtherChannel.
+- [x] Configure and verify the EtherChannel trunk.
+- [ ] Configure and optimize spanning tree.
+- [ ] Configure Layer 3 interfaces, inter-VLAN routing, and HSRP.
+- [ ] Configure R1 and external connectivity.
+- [ ] Configure Ubuntu server networking and planned services.
+- [ ] Configure DHCP relay and network access controls.
+- [ ] Test connectivity, redundancy, routing, and services.
+- [ ] Document configurations and verification results.
 
 ## 10. Project Status
 
-The initial topology, VLAN design, IP addressing plan, and overall architecture have been established.
+The network topology, VLAN design, IP addressing plan, and overall architecture have been established.
 
-Device configuration, service deployment, and network testing remain pending.
+Initial Layer 2 implementation is complete, including VLAN creation, access port assignments, trunk configuration, and the distribution switch LACP EtherChannel.
 
-HSRP and LACP are planned technologies and must be validated in the CML environment before being treated as verified capabilities.
+Spanning tree optimization, Layer 3 routing, HSRP, external connectivity, server services, and functional testing remain pending.
