@@ -2,8 +2,8 @@
 
 ## VLAN Design and Network Segmentation
 
-**Document Version:** 1.3
-**Project Status:** Design Complete; Implementation Pending
+**Document Version:** 1.4
+**Project Status:** Design Complete; Layer 2 Implementation in progress
 
 ## 1. Overview
 
@@ -27,8 +27,11 @@ Inter-VLAN communication will be controlled according to business and security r
 | 100 | BYOD | Personally owned employee devices |
 | 110 | GUEST | Visitor wireless access |
 | 120 | CONTRACTORS | Authorized contractor access |
+| 999 | Native | Dedicated native VLAN for switch trunk links |
 
 VLAN 70 is reserved but unassigned. Employees will use their laptops for Microsoft Teams voice and video. Dedicated desk phones are not included in the current design.
+
+VLAN 999 is reserved exclusively as the native VLAN for 802.1Q trunk links. It is not intended for endpoint access, DHCP services, or normal network traffic.
 
 ## 3. Wireless Networks
 
@@ -43,7 +46,35 @@ Four wireless SSIDs are planned:
 
 The corporate SSID serves the Engineering, IT, Operations, and HR networks.
 
-## 4. Segmentation Objectives
+## 4. Switch Port Assignments and Trunking
+
+Department endpoint ports are configured as access ports:
+
+| Switch | Interface | Assigned VLAN | Connected Endpoint |
+|---|---|---:|---|
+| ASW1 | E0/2 | 10 | Engineering |
+| ASW1 | E0/3 | 20 | IT |
+| ASW2 | E0/2 | 30 | Operations |
+| ASW2 | E0/3 | 40 | HR |
+
+Access switches connect to both distribution switches through redundant 802.1Q trunk links.
+
+| Distribution Switch | Access Switch | Interface |
+|---|---|---|
+| DSW1 | ASW1 | G0/1 |
+| DSW2 | ASW1 | G0/2 |
+| DSW1 | ASW2 | G0/2 |
+| DSW2 | ASW2 | G0/1 |
+
+The trunk links allow VLANs 10–120 and VLAN 999, with VLAN 999 configured as the native VLAN.
+
+The AP uplink on DSW1 G1/2 is configured as a restricted trunk carrying VLANs 10, 20, 30, 40, 60, 100, 110, 120, and 999. VLAN 60 provides AP management connectivity, while the remaining permitted VLANs support wireless client networks.
+
+The CML topology uses a single AP node as a logical representation of the eight planned physical wireless access points (APs 1–8). Due to CML node limitations, the eight APs are not individually emulated. The management addressing plan reserves a separate address for each physical AP.
+
+The distribution switches are interconnected through a two link LACP EtherChannel using G1/0 and G1/1 on each switch. Port-Channel1 operates as an 802.1Q trunk carrying VLANs 10–120 and 999, with VLAN 999 as the native VLAN.
+
+## 5. Segmentation Objectives
 
 The network is designed around the following access requirements:
 
@@ -57,14 +88,20 @@ The network is designed around the following access requirements:
 
 These objectives will guide the implementation of network access controls.
 
-## 5. Implementation Status
+## 6. Implementation Status
 
 - [x] VLAN assignments established.
 - [x] Wireless SSIDs and VLAN associations planned.
 - [x] Segmentation objectives documented.
-- [ ] Configure VLANs and switch ports.
-- [ ] Configure trunk links and spanning tree.
+- [x] VLANs created on all four switches.
+- [x] Department access ports configured.
+- [x] Access-to-distribution trunk links configured and verified.
+- [x] AP uplink trunk configured and verified.
+- [x] LACP EtherChannel established and verified.
+- [x] EtherChannel trunk configured and verified.
+- [ ] Configure and optimize spanning tree.
 - [ ] Configure inter-VLAN routing.
 - [ ] Implement and test network access controls.
+- [ ] Test wireless connectivity and segmentation.
 
-**Current Status:** VLAN and wireless design complete. Configuration and testing remain pending.
+**Current Status:** VLAN and initial Layer 2 implementation complete. Spanning tree optimization, routing, access controls, and functional testing remain pending.
