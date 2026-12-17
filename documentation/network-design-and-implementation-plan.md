@@ -2,7 +2,7 @@
 
 ## Enterprise Network Design and Implementation Plan
 
-**Project Status:** Layer 2 Implementation In Progress
+**Project Status:** Layer 2 Implementation Complete; Layer 3 Implementation Pending.
 **Lab Environment:** Cisco Modeling Labs (CML) 2.11
 
 ## 1. Project Overview
@@ -24,7 +24,7 @@ The CML topology consists of:
 
 R1 connects to both distribution switches using separate routed links. The distribution switches are interconnected through a two-link Layer 2 LACP EtherChannel.
 
-Each access switch has redundant trunk uplinks to both distribution switches. Spanning Tree Protocol manages redundant Layer 2 paths; root bridge configuration and optimization remain pending.
+Each access switch has redundant trunk uplinks to both distribution switches. Rapid PVST+ manages redundant Layer 2 paths. DSW1 is configured as the primary root bridge and DSW2 as the secondary root bridge for the planned VLANs. Normal STP operation and redundant uplink roles have been verified on both access switches.
 
 The Ubuntu server connects directly to DSW1.
 
@@ -152,7 +152,11 @@ Implementation follows this sequence:
 - [x] Configure and verify the AP uplink trunk.
 - [x] Establish and verify the distribution switch LACP EtherChannel.
 - [x] Configure and verify the EtherChannel trunk.
-- [ ] Configure and optimize spanning tree.
+- [x] Rapid PVST+ enabled on all four switches.
+- [x] Configure DSW1 as root primary and DSW2 as root secondary.
+- [x] Verify redundant uplink roles on ASW1 and ASW2.
+- [x] Enable Loop Guard globally on all four switches.
+- [x] Enable BPDU Guard on department endpoint access ports.
 - [ ] Configure Layer 3 interfaces, inter-VLAN routing, and HSRP.
 - [ ] Configure R1 and external connectivity.
 - [ ] Configure Ubuntu server networking and planned services.
@@ -164,6 +168,8 @@ Implementation follows this sequence:
 
 The network topology, VLAN design, IP addressing plan, and overall architecture have been established.
 
-Initial Layer 2 implementation is complete, including VLAN creation, access port assignments, trunk configuration, and the distribution switch LACP EtherChannel.
+Initial Layer 2 implementation is complete. This includes VLAN creation, access port assignments, trunk configuration, the distribution switch LACP EtherChannel, and Rapid PVST+.
 
-Spanning tree optimization, Layer 3 routing, HSRP, external connectivity, server services, and functional testing remain pending.
+Normal STP operation has been verified, including root bridge selection and redundant uplink roles. Loop Guard and BPDU Guard are configured.
+
+Layer 3 routing, HSRP, external connectivity, server services, network access controls, and functional testing remain pending.

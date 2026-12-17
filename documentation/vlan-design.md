@@ -2,7 +2,7 @@
 
 ## VLAN Design and Network Segmentation
 
-**Document Version:** 1.4
+**Document Version:** 1.5
 **Project Status:** Design Complete; Layer 2 Implementation in progress
 
 ## 1. Overview
@@ -99,9 +99,13 @@ These objectives will guide the implementation of network access controls.
 - [x] AP uplink trunk configured and verified.
 - [x] LACP EtherChannel established and verified.
 - [x] EtherChannel trunk configured and verified.
-- [ ] Configure and optimize spanning tree.
+- [x] Rapid PVST+ enabled on all four switches.
+- [x] DSW1 configured as root primary and DSW2 as root secondary for the planned VLANs.
+- [x] Redundant uplink roles verified on ASW1 and ASW2.
+- [x] Loop Guard enabled globally on all four switches.
+- [x] BPDU Guard enabled on department endpoint access ports.
 - [ ] Configure inter-VLAN routing.
 - [ ] Implement and test network access controls.
 - [ ] Test wireless connectivity and segmentation.
 
-**Current Status:** VLAN and initial Layer 2 implementation complete. Spanning tree optimization, routing, access controls, and functional testing remain pending.
+**Current Status:** VLAN and initial Layer 2 implementation complete. Rapid PVST+ configuration and normal-operation STP behavior verified. Inter-VLAN routing, network access controls, and functional testing remain pending.

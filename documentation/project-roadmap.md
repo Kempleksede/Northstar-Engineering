@@ -28,10 +28,12 @@
 ## Phase 3 — Network Implementation
 
 - [x] Establish the initial CML topology.
-- [ ] Verify HSRP and LACP support on selected CML images.
-- [ ] Configure device hostnames and management settings.
-- [ ] Configure VLANs and Layer 2 connections.
-- [ ] Configure trunks, EtherChannel, and spanning tree.
+- [x] Verify LACP support on selected CML images.
+- [ ] Verify HSRP support on selected CML images.
+- [x] Configure device hostnames.
+- [ ] Configure management settings.
+- [x] Configure VLANs and Layer 2 connections.
+- [x] Configure trunks, EtherChannel, and spanning tree.
 - [ ] Configure Layer 3 interfaces and inter-VLAN routing.
 - [ ] Configure HSRP gateway redundancy.
 - [ ] Configure R1 and external connectivity.
@@ -63,8 +65,8 @@
 
 ## Current Project Focus
 
-The network design and addressing plan are established, and the initial CML topology has been created.
+The network design, addressing plan, and initial Layer 2 implementation are complete.
 
-The next priority is verifying device image capabilities and beginning network implementation.
+The next priority is Layer 3 implementation, including inter-VLAN routing and HSRP.
 
-**Project Completion:** Configuration, testing, and final documentation remain outstanding.
+**Remaining Work:** Layer 3 implementation, server configuration, testing, and final documentation.
