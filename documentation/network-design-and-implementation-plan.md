@@ -157,7 +157,7 @@ Implementation follows this sequence:
 - [x] Verify redundant uplink roles on ASW1 and ASW2.
 - [x] Enable Loop Guard globally on all four switches.
 - [x] Enable BPDU Guard on department endpoint access ports.
-- [ ] Configure Layer 3 interfaces, inter-VLAN routing, and HSRP.
+- [ ] Configure Layer 3 interfaces, inter-VLAN routing, and VRRP.
 - [ ] Configure R1 and external connectivity.
 - [ ] Configure Ubuntu server networking and planned services.
 - [ ] Configure DHCP relay and network access controls.
