@@ -36,12 +36,12 @@ Variable Length Subnet Masking (VLSM) is used to allocate appropriately sized su
 | 60 | MANAGEMENT | 12 | /27 | 172.16.1.96 | .97–.126 | .127 |
 | 40 | HR | 7 | /28 | 172.16.1.128 | .129–.142 | .143 |
 | 90 | PRINTERS | 4 | /29 | 172.16.1.144 | .145–.150 | .151 |
-| 50 | SERVERS | 1 | /30 | 172.16.1.152 | .153–.154 | .155 |
+| 50 | SERVERS | 1 | /29 | 172.16.1.152 | .153–.158 | .159 |
 | 70 | VOICE | 0 | Unassigned | — | — | — |
 
 All abbreviated host ranges in the table refer to the third octet and `172.16.1.x` or `172.16.0.x`, as indicated by the network column.
 
-The management subnet has 12 physical device management addresses: two distribution switches, two access switches, and eight wireless access points. One additional address is reserved for the HSRP virtual IP, bringing the total assigned addresses to 13. R1 is managed through its routed interfaces and does not use VLAN 60.
+The management subnet has 12 physical device management addresses: two distribution switches, two access switches, and eight wireless access points. One additional address is reserved for the VRRP virtual IP, bringing the total assigned addresses to 13. R1 is managed through its routed interfaces and does not use VLAN 60.
 
 ## 3. Routed Point-to-Point Links
 
@@ -49,18 +49,18 @@ Two `/30` networks connect R1 to the distribution switches.
 
 | Connection | Network | Device Interface | IP Address |
 |---|---|---|---|
-| R1–DSW1 | 172.16.1.156/30 | R1 G0/0 | 172.16.1.157 |
-| R1–DSW1 | 172.16.1.156/30 | DSW1 G0/0 | 172.16.1.158 |
-| R1–DSW2 | 172.16.1.160/30 | R1 G0/1 | 172.16.1.161 |
-| R1–DSW2 | 172.16.1.160/30 | DSW2 G0/0 | 172.16.1.162 |
+| R1–DSW1 | 172.16.1.160/30 | R1 G0/0 | 172.16.1.161 |
+| R1–DSW1 | 172.16.1.160/30 | DSW1 G0/0 | 172.16.1.162 |
+| R1–DSW2 | 172.16.1.164/30 | R1 G0/1 | 172.16.1.165 |
+| R1–DSW2 | 172.16.1.164/30 | DSW2 G0/0 | 172.16.1.166 |
 
 The DSW1–DSW2 EtherChannel uses Layer 2 links and does not require a separate routed subnet.
 
 ## 4. Gateway Assignments
 
-The last usable address in each HSRP-enabled subnet is reserved for its virtual default gateway.
+The last usable address in each VRRP-enabled subnet is reserved for its virtual default gateway.
 
-| VLAN | Name | Default Gateway / HSRP VIP |
+| VLAN | Name | Default Gateway / VRRP VIP |
 |---:|---|---|
 | 10 | ENGINEERING | 172.16.1.30 |
 | 20 | IT | 172.16.1.94 |
@@ -76,25 +76,25 @@ VLANs 50 and 90 use single gateways on DSW1:
 
 | VLAN | Name | Default Gateway |
 |---:|---|---|
-| 50 | SERVERS | 172.16.1.154 |
+| 50 | SERVERS | 172.16.1.158 |
 | 90 | PRINTERS | 172.16.1.150 |
 
 The detailed physical SVI assignments and device interface addresses are maintained in the IP addressing workbook.
 
-HSRP is planned and will be verified against the selected CML images before implementation.
+VRRP is planned and will be verified against the selected CML images before implementation.
 
 ## 5. Address Space Summary
 
 | Allocation | Addresses |
 |---|---:|
-| VLAN subnets | 412 |
+| VLAN subnets | 416 |
 | Routed point-to-point links | 8 |
-| **Total Allocated** | **420** |
-| **Remaining** | **92** |
+| **Total Allocated** | **424** |
+| **Remaining** | **88** |
 
 The remaining contiguous address range is:
 
-`172.16.1.164–172.16.1.255`
+`172.16.1.168–172.16.1.255`
 
 ## 6. Implementation Status
 
@@ -102,8 +102,9 @@ The remaining contiguous address range is:
 - [x] VLSM subnet allocations completed.
 - [x] Gateway assignments established.
 - [x] Routed point-to-point links allocated.
+- [x] Configured and verified routed connectivity between R1 and both distribution switches.
 - [x] Remaining address space identified.
-- [ ] Configure device interfaces and VLAN gateways.
+- [ ] Configure VLAN gateway interfaces and VRRP.
 - [ ] Configure DHCP scopes and relay.
 - [ ] Verify connectivity and routing.
 
