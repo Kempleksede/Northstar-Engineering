@@ -2,8 +2,8 @@
 
 ## VLAN Design and Network Segmentation
 
-**Document Version:** 1.5
-**Project Status:** Design Complete; Layer 2 Implementation in progress
+**Document Version:** 1.6
+**Project Status:** Layer 2 Implementation Complete; Layer 3 Implementation in progress
 
 ## 1. Overview
 
@@ -95,7 +95,7 @@ These objectives will guide the implementation of network access controls.
 - [x] Segmentation objectives documented.
 - [x] VLANs created on all four switches.
 - [x] Department access ports configured.
-- [x] Access-to-distribution trunk links configured and verified.
+- [x] Access to distribution trunk links configured and verified.
 - [x] AP uplink trunk configured and verified.
 - [x] LACP EtherChannel established and verified.
 - [x] EtherChannel trunk configured and verified.
@@ -103,9 +103,10 @@ These objectives will guide the implementation of network access controls.
 - [x] DSW1 configured as root primary and DSW2 as root secondary for the planned VLANs.
 - [x] Redundant uplink roles verified on ASW1 and ASW2.
 - [x] Loop Guard enabled globally on all four switches.
+- [x] Layer 3 SVIs configured on DSW1 and DSW2 for the VLANs.
 - [x] BPDU Guard enabled on department endpoint access ports.
-- [ ] Configure inter-VLAN routing.
+- [ ] Configure and verify VRRP gateway redundancy.
 - [ ] Implement and test network access controls.
-- [ ] Test wireless connectivity and segmentation.
+- [ ] Test inter-VLAN connectivity, wireless connectivity, and segmentation.
 
-**Current Status:** VLAN and initial Layer 2 implementation complete. Rapid PVST+ configuration and normal-operation STP behavior verified. Inter-VLAN routing, network access controls, and functional testing remain pending.
+**Current Status:** VLAN and Layer 2 implementation complete. Rapid PVST+ configuration, normal-operation STP behavior, and redundant uplink roles verified. Layer 3 SVIs configured and operational on both distribution switches. VRRP gateway redundancy, network access controls, and functional connectivity testing remain pending.
